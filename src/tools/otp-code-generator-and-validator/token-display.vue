@@ -30,7 +30,7 @@ const { tokens } = toRefs(props);
       </c-tooltip>
       <c-tooltip :tooltip="currentCopied ? 'Copied !' : 'Copy current OTP'" position="bottom" flex-1 flex-basis-5xl>
         <c-button
-          data-test-id="current-otp" w-full important:border-x="1px solid gray op-40" important:h-12 important:rounded-0 important:text-22px @click.prevent="copyCurrent(tokens.current)"
+          data-test-id="current-otp" w-full important:border-x="1px gray op-40 solid" important:h-12 important:rounded-0 important:text-22px @click.prevent="copyCurrent(tokens.current)"
         >
           {{ tokens.current }}
         </c-button>

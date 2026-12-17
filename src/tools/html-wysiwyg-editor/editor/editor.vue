@@ -12,7 +12,16 @@ const html = useVModel(props, 'html', emit);
 
 const editor = new Editor({
   content: html.value,
-  extensions: [StarterKit],
+  extensions: [
+    StarterKit.configure({
+      // Added to StarterKit in tiptap v3. Disabled to keep the editor's
+      // behavior and HTML output the same as before the upgrade.
+      link: false,
+      listKeymap: false,
+      trailingNode: false,
+      underline: false,
+    }),
+  ],
 });
 
 editor.on('update', ({ editor }) => emit('update:html', editor.getHTML()));
