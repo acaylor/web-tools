@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file. Releases us
 
 ## Unreleased
 
+Version 0.3.0 was tagged but never published, so this is the first release to include its changes. See the [0.3.0 changelog](https://github.com/acaylor/web-tools/blob/main/CHANGELOG.md#version-030) for the full list, including dependency upgrades and replacements.
+
+### Removed
+
+- **analytics**: Plausible analytics support was removed in 0.3.0. The `VITE_TRACKER_ENABLED`, `VITE_PLAUSIBLE_DOMAIN`, and `VITE_PLAUSIBLE_API_HOST` environment variables are no longer read and can be removed from deployment configuration (#86)
+
+### Bug fixes
+
+- **docker**: build static assets on the native build platform instead of repeating the Vite build under QEMU for arm64, which caused multi-platform image builds to hang
+
 ## Version 0.3.0
 
 ### Removed
