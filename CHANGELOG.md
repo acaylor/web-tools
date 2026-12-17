@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file. Releases us
 
 ## Unreleased
 
+## Version 0.3.1
+
 Version 0.3.0 was tagged but never published, so this is the first release to include its changes. See the [0.3.0 changelog](https://github.com/acaylor/web-tools/blob/main/CHANGELOG.md#version-030) for the full list, including dependency upgrades and replacements.
 
 ### Removed
