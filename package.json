@@ -104,7 +104,7 @@
     "@iconify-json/mdi": "^1.2.3",
     "@intlify/unplugin-vue-i18n": "^11.2.9",
     "@playwright/test": "^1.66.0",
-    "@tsconfig/node24": "^24.0.6",
+    "@tsconfig/node26": "^26.0.0",
     "@types/jsdom": "^30.0.0",
     "@types/lodash": "^4.17.28",
     "@types/mime-types": "^3.0.1",
