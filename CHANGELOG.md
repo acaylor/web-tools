@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file. Releases us
 
 ## Unreleased
 
+## Version 0.3.0
+
 ### Removed
 
 - **analytics**: remove Plausible analytics support. The `VITE_TRACKER_ENABLED`, `VITE_PLAUSIBLE_DOMAIN`, and `VITE_PLAUSIBLE_API_HOST` environment variables are no longer read and can be removed from deployment configuration (#86)
