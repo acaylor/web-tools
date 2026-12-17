@@ -4,6 +4,35 @@ All notable changes to this project will be documented in this file. Releases us
 
 ## Unreleased
 
+### Removed
+
+- **analytics**: remove Plausible analytics support. The `VITE_TRACKER_ENABLED`, `VITE_PLAUSIBLE_DOMAIN`, and `VITE_PLAUSIBLE_API_HOST` environment variables are no longer read and can be removed from deployment configuration (#86)
+
+### Bug fixes
+
+- **ascii-text-drawer**: bundle figlet fonts with the app instead of fetching them from a third-party CDN, fixing missing output when the CDN was blocked or unavailable. Fonts load on demand and remain available offline after first use (6e1752f, #45)
+- **command-palette**: prevent an error when pressing Enter with no search results (#86)
+
+### Refactoring
+
+- **crypto**: replace the discontinued crypto-js with crypto-es. Hash and HMAC output is unchanged, and text encrypted with earlier versions can still be decrypted (#86)
+- **head**: replace the deprecated @vueuse/head with @unhead/vue (#86)
+- **wysiwyg-editor**: adapt to tiptap 3 while keeping the existing HTML output, with its new default link, underline, trailing node, and list keymap extensions disabled (#86)
+- **text-diff**: adapt to the new import paths in monaco-editor 0.58 (#86)
+
+### Tests
+
+- **ascii-text-drawer**: cover font loading, out-of-order loads, blocked external requests, and offline use (6e1752f, #45)
+- **encryption**: verify that AES, TripleDES, Rabbit, and RC4 ciphertext created with crypto-js still decrypts, and that SHA3 output remains Keccak-512 (#86)
+
+### Chores
+
+- **tooling**: upgrade to Vite 8 with the Rolldown bundler (e104a84, #78), Vitest 5, vite-plugin-pwa 2, @antfu/eslint-config 10, jsdom 31, and pnpm 12.29 (#86)
+- **deps**: upgrade tiptap to 3, VueUse to 15, Pinia to 4, markdown-it to 15, cronstrue to 3, @sindresorhus/slugify to 4, and monaco-editor to 0.58, along with compatible minor and patch updates (45dd82f, #77, #86)
+- **data**: upgrade oui-data to 2, adding about 15,000 MAC vendor entries, and update country-code-lookup, including the "Türkiye" country name (#86)
+- **deps**: remove @types/crypto-js and @types/netmask, which are no longer needed (#86)
+- **e2e**: update Playwright and its CI image to 1.66 (#86)
+
 ## Version 0.2.0
 
 ### Features
