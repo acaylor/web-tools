@@ -1,5 +1,7 @@
 # build stage
-FROM node:24-alpine AS build-stage
+# The output is static files, so build once on the native platform instead of
+# repeating the Vite build under QEMU for each target platform.
+FROM --platform=$BUILDPLATFORM node:24-alpine AS build-stage
 # Set environment variables for non-interactive npm installs
 ENV NPM_CONFIG_LOGLEVEL warn
 ENV CI true
