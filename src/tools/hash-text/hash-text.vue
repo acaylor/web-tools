@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { lib } from 'crypto-js';
-import { MD5, RIPEMD160, SHA1, SHA224, SHA256, SHA3, SHA384, SHA512, enc } from 'crypto-js';
+import type { WordArray } from 'crypto-es';
+import { Base64, Base64url, Hex, MD5, RIPEMD160, SHA1, SHA224, SHA256, SHA3, SHA384, SHA512 } from 'crypto-es';
 
 import InputCopyable from '../../components/InputCopyable.vue';
 import { convertHexToBin } from './hash-text.service';
@@ -17,13 +17,15 @@ const algos = {
   RIPEMD160,
 } as const;
 
+const enc = { Hex, Base64, Base64url };
+
 type AlgoNames = keyof typeof algos;
 type Encoding = keyof typeof enc | 'Bin';
 const algoNames = Object.keys(algos) as AlgoNames[];
 const encoding = useQueryParam<Encoding>({ defaultValue: 'Hex', name: 'encoding' });
 const clearText = ref('');
 
-function formatWithEncoding(words: lib.WordArray, encoding: Encoding) {
+function formatWithEncoding(words: WordArray, encoding: Encoding) {
   if (encoding === 'Bin') {
     return convertHexToBin(words.toString(enc.Hex));
   }

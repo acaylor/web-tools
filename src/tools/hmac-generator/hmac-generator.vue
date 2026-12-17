@@ -1,6 +1,9 @@
 <script setup lang="ts">
-import type { lib } from 'crypto-js';
+import type { WordArray } from 'crypto-es';
 import {
+  Base64,
+  Base64url,
+  Hex,
   HmacMD5,
   HmacRIPEMD160,
   HmacSHA1,
@@ -9,8 +12,7 @@ import {
   HmacSHA3,
   HmacSHA384,
   HmacSHA512,
-  enc,
-} from 'crypto-js';
+} from 'crypto-es';
 
 import { convertHexToBin } from '../hash-text/hash-text.service';
 import { useCopy } from '@/composable/copy';
@@ -26,9 +28,11 @@ const algos = {
   SHA512: HmacSHA512,
 } as const;
 
+const enc = { Hex, Base64, Base64url };
+
 type Encoding = keyof typeof enc | 'Bin';
 
-function formatWithEncoding(words: lib.WordArray, encoding: Encoding) {
+function formatWithEncoding(words: WordArray, encoding: Encoding) {
   if (encoding === 'Bin') {
     return convertHexToBin(words.toString(enc.Hex));
   }

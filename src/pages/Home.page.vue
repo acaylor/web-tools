@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { IconDragDrop } from '@tabler/icons-vue';
-import { useHead } from '@vueuse/head';
+import { useHead } from '@unhead/vue';
 import { computed } from 'vue';
 import Draggable from 'vuedraggable';
 import ToolCard from '../components/ToolCard.vue';

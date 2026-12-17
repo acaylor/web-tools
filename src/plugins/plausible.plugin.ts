@@ -1,17 +1,14 @@
 import { noop } from 'lodash';
 
-import Plausible from 'plausible-tracker';
+import { init, track } from '@plausible-analytics/tracker';
 import type { App } from 'vue';
 import { config } from '@/config';
 
-function createFakePlausibleInstance(): Pick<ReturnType<typeof Plausible>, 'trackEvent' | 'enableAutoPageviews'> {
-  return {
-    trackEvent: noop,
-    enableAutoPageviews: () => noop,
-  };
+export interface PlausibleClient {
+  trackEvent: (eventName: string) => void
 }
 
-function createPlausibleInstance({
+function createPlausibleClient({
   config,
 }: {
   config: {
@@ -20,19 +17,24 @@ function createPlausibleInstance({
     apiHost: string
     trackLocalhost: boolean
   }
-}) {
-  if (config.isTrackerEnabled) {
-    return Plausible(config);
+}): PlausibleClient {
+  if (!config.isTrackerEnabled) {
+    return { trackEvent: noop };
   }
 
-  return createFakePlausibleInstance();
+  init({
+    // init() throws on an empty domain
+    domain: config.domain || window.location.hostname,
+    endpoint: `${config.apiHost}/api/event`,
+    captureOnLocalhost: config.trackLocalhost,
+    bindToWindow: false,
+  });
+
+  return { trackEvent: eventName => track(eventName, {}) };
 }
 
 export const plausible = {
   install: (app: App) => {
-    const plausible = createPlausibleInstance({ config: config.plausible });
-    plausible.enableAutoPageviews();
-
-    app.provide('plausible', plausible);
+    app.provide('plausible', createPlausibleClient({ config: config.plausible }));
   },
 };
