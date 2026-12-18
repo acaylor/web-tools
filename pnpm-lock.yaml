@@ -313,7 +313,7 @@ importers:
         version: 1.4.5
       oui-data:
         specifier: ^2.1.79
-        version: 2.1.79
+        version: 2.1.82
       pdf-signature-reader:
         specifier: ^1.4.3
         version: 1.4.3
@@ -4681,8 +4681,8 @@ packages:
   orderedmap@2.1.1:
     resolution: {integrity: sha512-TvAWxi0nDe1j/rtMcWcIj94+Ffe6n7zhow33h40SKxmsmozs6dz/e+EajymfoFcHd7sxNn8yHM8839uixMOV6g==}
 
-  oui-data@2.1.79:
-    resolution: {integrity: sha512-0XuEYM2o1GstSJWDwMSbdITa3PnfDpJukKU7yj6aSUE3ZLCgPWcLJqno/nTIgzZGyfRFujMYldpzpqRyS/K+rA==}
+  oui-data@2.1.82:
+    resolution: {integrity: sha512-yazFdD8LNzwAlIDVIBrVYXW4ED9aGIqH5VYsiH3ZCXuGUFx9UAKcGmY+5JKOxb1Jsa3MC+17PSMwg1yMSlNnAA==}
 
   own-keys@1.0.2:
     resolution: {integrity: sha512-19YVAg7T+WTrxggPukVq7DjTv6+PJ867TmhCvBsYwmbFCsZd344rq2Ld1p0wo8f8Qrrhgp82c6FJRqdXWtSEhg==}
@@ -10649,7 +10649,7 @@ snapshots:
 
   orderedmap@2.1.1: {}
 
-  oui-data@2.1.79: {}
+  oui-data@2.1.82: {}
 
   own-keys@1.0.2:
     dependencies:
