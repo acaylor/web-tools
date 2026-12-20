@@ -274,7 +274,7 @@ importers:
         version: 4.5.4
       js-base64:
         specifier: ^3.9.10
-        version: 3.9.10
+        version: 3.9.11
       json5:
         specifier: ^2.2.3
         version: 2.2.3
@@ -4070,8 +4070,8 @@ packages:
     resolution: {integrity: sha512-AC/7JofJvZGrrneWNaEnJeOLUx+JlGt7tNa0wZiRPT4MY1wmfKjt2+6O2p2uz2+skll8OZZmJMNqeke7kKbNgQ==}
     hasBin: true
 
-  js-base64@3.9.10:
-    resolution: {integrity: sha512-XDQbwx7/EfGJwLTer+lFIA0OD38pZ/VtRcII4KgeflAP4IwQyB7raVMF6I0f3ai+w28D9do97ggR6ARG0627Mw==}
+  js-base64@3.9.11:
+    resolution: {integrity: sha512-5reCJYPiIOJl+K3uUO/++s/Rylw+aoMSHur11GZ2vN85gJ0/gYyNxUU6Zi6oKABmrmvJTwpme3Z8pCGLcOVu9A==}
 
   js-beautify@2.0.3:
     resolution: {integrity: sha512-cyFbh3tkPhknnTD/0bLf0T0yy2ZIbqL05mttzbt4y1Zfr7NxqXQZ62dkBLKs3oHH/lpjmDRAnciJiSUyOy8XwQ==}
@@ -9810,7 +9810,7 @@ snapshots:
 
   jiti@2.7.0: {}
 
-  js-base64@3.9.10: {}
+  js-base64@3.9.11: {}
 
   js-beautify@2.0.3:
     dependencies:
